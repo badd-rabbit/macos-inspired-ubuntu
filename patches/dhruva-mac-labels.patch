@@ -1,0 +1,65 @@
+diff -ru a/src/ui/magnifier/MagnifierFrameEngine.js b/src/ui/magnifier/MagnifierFrameEngine.js
+--- a/src/ui/magnifier/MagnifierFrameEngine.js	2026-12-31 01:29:54.620117234 +0800
++++ b/src/ui/magnifier/MagnifierFrameEngine.js	2026-12-31 01:29:54.631570927 +0800
+@@ -38,7 +38,7 @@
+ 
+ const FLIP_DURATION = 300;
+ const GAP_EASE_MS = 70;
+-const TOOLTIP_DELAY_MS = 600;
++const TOOLTIP_DELAY_MS = 40;
+ const MIN_ARROW_PADDING = 18;
+ const HOVER_EDGE_PX = 8;
+ const STAGE_EDGE_MARGIN = 8;
+diff -ru a/src/ui/magnifier/MagnifierTooltip.js b/src/ui/magnifier/MagnifierTooltip.js
+--- a/src/ui/magnifier/MagnifierTooltip.js	2026-12-31 01:29:54.620281142 +0800
++++ b/src/ui/magnifier/MagnifierTooltip.js	2026-12-31 01:29:54.649469177 +0800
+@@ -27,7 +27,7 @@
+ const DEFAULT_TOOLTIP_PADDING = 20;
+ const ICON_REACH_PX = 4;
+ 
+-export const TOOLTIP_GAP = 24;
++export const TOOLTIP_GAP = 0;
+ 
+ export function clearTooltipDelay(dockActor) {
+     if (!dockActor) return;
+diff -ru a/src/ui/magnifier/MagnifierTooltipRenderer.js b/src/ui/magnifier/MagnifierTooltipRenderer.js
+--- a/src/ui/magnifier/MagnifierTooltipRenderer.js	2026-12-31 01:29:54.620329984 +0800
++++ b/src/ui/magnifier/MagnifierTooltipRenderer.js	2026-12-31 01:29:54.649392102 +0800
+@@ -39,9 +39,9 @@
+ import { hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
+ 
+ 
+-const ARROW_HEIGHT = 12;
+-const ARROW_WIDTH = 24;
+-const CORNER_RADIUS = 18;
++const ARROW_HEIGHT = 7;
++const ARROW_WIDTH = 16;
++const CORNER_RADIUS = 9;
+ const MIN_ARROW_PADDING = 18;
+ 
+ function parseRgba(str) {
+@@ -200,10 +200,10 @@
+     dockActor._magTooltipBg._sWidth = sWidth * Settings.uiScale;
+     applyTooltipCairoDrawing(dockActor._magTooltipBg, settings);
+ 
+-    let padBottom = 12;
+-    let padTop = 12;
+-    let padLeft = 14;
+-    let padRight = 14;
++    let padBottom = 5;
++    let padTop = 5;
++    let padLeft = 12;
++    let padRight = 12;
+     if (dockPos === 'BOTTOM') padBottom += ARROW_HEIGHT;
+     else if (dockPos === 'TOP') padTop += ARROW_HEIGHT;
+     else if (dockPos === 'LEFT') padLeft += ARROW_HEIGHT;
+@@ -214,7 +214,8 @@
+     dockActor._magTooltipBox.add_child(titleLbl);
+ 
+     let windows = [];
+-    if (btn._delegate && btn._delegate.app && btn._delegate.app.get_windows) {
++    // Mac style: the label shows the app's name only, without window thumbnails.
++    if (false && btn._delegate && btn._delegate.app && btn._delegate.app.get_windows) {
+         windows = filterTaskbarWindows(btn._delegate.app.get_windows() || []);
+ 
+         if (windows.length > 0) {

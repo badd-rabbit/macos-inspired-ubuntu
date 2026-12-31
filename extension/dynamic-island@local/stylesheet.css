@@ -1,0 +1,24 @@
+.di-view { color: white; font-feature-settings: "tnum"; }
+.di-compact { padding: 0 18px; spacing: 8px; font-weight: 600; }
+.di-row { spacing: 12px; }
+.di-card { padding: 16px 20px 18px; spacing: 14px; }
+.di-big { font-size: 26px; font-weight: 700; }
+.di-title { font-weight: 700; }
+.di-sub { color: white; font-weight: 500; }
+.di-orange { color: #ff9f0a; }
+.di-count { color: white; font-size: 24px; font-weight: 600; }
+.di-btn { color: white; border-radius: 99px; padding: 8px; background-color: transparent; }
+.di-btn:hover, .di-btn:focus { background-color: rgba(255, 255, 255, 0.16); }
+.di-btn:active { background-color: rgba(255, 255, 255, 0.28); }
+.di-chip { background-color: #2c2c2e; padding: 7px 11px; font-weight: 600; }
+.di-toggle { background-color: #2c2c2e; padding: 9px; }
+.di-toggle:checked { background-color: white; color: black; }
+.di-head { padding: 0; border-radius: 12px; color: white; text-align: left; }
+.di-track { background-color: #3a3a3c; border-radius: 4px; height: 6px; }
+.di-fill { background-color: white; border-radius: 4px; height: 6px; }
+.di-slider { height: 20px; -barlevel-height: 6px; -barlevel-background-color: #3a3a3c; -barlevel-active-background-color: white; -slider-handle-radius: 8px; color: white; }
+.di-art { border-radius: 10px; background-color: #2c2c2e; background-size: cover; }
+.di-art-small { border-radius: 5px; background-color: #2c2c2e; background-size: cover; }
+.di-bar { background-color: #30d158; border-radius: 2px; width: 3px; }
+.di-dot { border-radius: 4px; width: 7px; height: 7px; }
+.di-bubble { background-color: black; border-radius: 99px; padding: 0 14px; }

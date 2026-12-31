@@ -1,0 +1,7 @@
+{
+  "uuid": "dynamic-island@local",
+  "name": "Dynamic Island",
+  "description": "A black island in the centre of the top bar: clock, music, notifications, volume and timers.",
+  "shell-version": ["50"],
+  "version": 1
+}

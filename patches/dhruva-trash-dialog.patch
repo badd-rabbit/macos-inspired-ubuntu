@@ -1,0 +1,17 @@
+--- a/src/ui/context-menu/TrashActionsHandler.js	2026-12-31 14:26:57.705933044 +0800
++++ b/src/ui/context-menu/TrashActionsHandler.js	2026-12-31 14:26:57.705979842 +0800
+@@ -72,12 +72,12 @@
+ 
+     content.add_child(new St.Label({
+         text: _('Empty Trash?'),
+-        style: 'font-weight: 800; font-size: 16.5pt; color: #ffffff; text-align: center;'
++        style: 'font-weight: 800; font-size: 16.5pt; text-align: center;'
+     }));
+ 
+     const descLabel = new St.Label({
+         text: _('Are you sure you want to permanently delete all items from the Trash?\nThis action cannot be undone.'),
+-        style: 'font-size: 11.25pt; color: rgba(255, 255, 255, 0.75); text-align: center; margin-top: 4px;'
++        style: 'font-size: 11.25pt; text-align: center; margin-top: 4px;'
+     });
+     descLabel.clutter_text.line_wrap = true;
+     descLabel.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;

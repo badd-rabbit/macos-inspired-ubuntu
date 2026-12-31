@@ -1,0 +1,4 @@
+# Private: saved settings of whoever runs this
+backup/
+# Downloaded by install.sh
+vendor/
