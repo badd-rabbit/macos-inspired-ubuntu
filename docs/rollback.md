@@ -41,6 +41,7 @@ To bring the new look back after an undo, run the theme installer again (undo re
 | Glass | `scripts/glass.sh stop`, which also brings the two old extensions back |
 | Dock | `gnome-extensions disable dhruva@narkagni`, then `gnome-extensions enable ubuntu-dock@ubuntu.com`. Works at once |
 | Day/night switching | `scripts/appearance.sh remove`. The current look stays |
+| Desktop widgets | Switch the Widgets tile off, or `gnome-extensions disable desktop-widgets@local` to remove the tile, Obsidian and GitHub |
 | Dynamic Island | `gnome-extensions disable dynamic-island@local`. The normal clock returns at once |
 | Snap icons | `scripts/snap-icons.sh remove` |
 | Theme files | `~/.cache/mactahoe/MacTahoe-gtk-theme/install.sh -r` |

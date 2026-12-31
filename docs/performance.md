@@ -89,3 +89,14 @@ Isolated session, opening and closing it by hovering, eight times.
 | gnome-shell CPU with music playing | about 1% |
 
 Counting painted frames instead shows gaps near the end of the spring. They are not stutter: there is no whole pixel left to redraw.
+
+## Desktop widgets
+
+2026-12-31, invisible 3440x1440 session, a Files window moved over the widgets for 6 seconds.
+
+| Widgets | Frames | Mean | 95% | Over 25 ms | Idle gnome-shell CPU |
+|---|---|---|---|---|---|
+| None | 356 | 16.9 ms | 17.6 ms | 4 | 0% |
+| All four, 2x2 grid | 357 | 16.7 ms | 17.4 ms | 2 | 3% |
+
+No visible cost. The idle figures are 5-second samples, so rough. Not yet measured on the real desktop.

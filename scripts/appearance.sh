@@ -6,16 +6,17 @@ units="$HOME/.config/systemd/user"
 interface='org.gnome.desktop.interface'
 
 sync() {
-  local mode=light Mode=Light tint="'#ffffff'" strength=0.35
-  if [ "$(gsettings get $interface color-scheme)" = "'prefer-dark'" ]; then mode=dark Mode=Dark tint="'#101018'" strength=0.3; fi
+  local mode=light Mode=Light text=dark tint="'#ffffff'" strength=0.35
+  if [ "$(gsettings get $interface color-scheme)" = "'prefer-dark'" ]; then mode=dark Mode=Dark text=light tint="'#101018'" strength=0.3; fi
   # One write, so that everything changes together.
   {
     printf "[desktop/interface]\ngtk-theme='MacTahoe-%s'\nicon-theme='MacTahoe-%s'\n" "$Mode" "$mode"
     printf "[shell/extensions/user-theme]\nname='MacTahoe-%s'\n" "$Mode"
     echo '[shell/extensions/liquid-glass]'
-    for surface in menu panel-menu notification osd quick-settings application launcher; do
+    for surface in menu panel-menu notification osd quick-settings application launcher desktop-widget; do
       printf '%s-tint-color=%s\n%s-tint-strength=%s\n' $surface "$tint" $surface $strength
     done
+    printf "desktop-widget-adaptive-text-preference='%s'\n" $text
   } | dconf load /org/gnome/
 }
 

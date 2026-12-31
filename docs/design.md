@@ -15,6 +15,7 @@ Stay on GNOME and combine maintained projects. Write only the small pieces nobod
 | Window squircles | [Rounded Window Corners](https://github.com/flexagoon/rounded-window-corners) | version 25 | GPL-3.0 |
 | Cursor and font | [apple_cursor](https://github.com/ful1e5/apple_cursor) and Inter | 2.0.1 | GPL-3.0, OFL |
 | Dynamic Island | Ours: `extension/dynamic-island@local/`, see below | version 1 | |
+| Desktop widgets | Ours: `extension/desktop-widgets@local/`, on top of Liquid Glass, see below | version 1 | |
 | Day/night switch | Ours: `scripts/appearance.sh`, see below | | |
 
 Inter is used because Apple's SF Pro is not licensed for Linux.
@@ -53,6 +54,18 @@ A small GNOME extension of our own, because each candidate below had a drawback.
 - **Dots at rest:** red for screen recording, green for camera, orange for microphone.
 - **Kept as GNOME's own:** critical notifications, and all popups while an app is full screen.
 - **Limit:** a timer that ends while the screen is locked rings only after unlocking.
+
+## Desktop widgets
+
+Liquid Glass already has a glass clock, a weather card, and a layer that stacks, moves and snaps them. Our extension adds the rest:
+
+- **The Widgets tile** in the Control Center. Clicking it shows or hides everything; the first click turns on all four. Its menu has a switch for each widget, the corner, the Obsidian vault, and a way into Liquid Glass's own settings for the city and the clock's look.
+- **Obsidian:** the five notes edited last. Click one to open it, or + for a new note. It lists the vaults from Obsidian's own `obsidian.json` and reads only file names and dates, never the notes, once a minute.
+- **GitHub:** 18 weeks of the contribution graph, open pull requests, and reviews waiting. It asks through the `gh` program every 15 minutes, so the sign-in stays with `gh` and this project never sees it.
+- **2x2 grid:** Liquid Glass stacks widgets in one column. Ours puts those sharing a corner in two columns of 300x206 cards. A widget moved by hand leaves the grid.
+- **How it joins in:** it replaces three methods of Liquid Glass's `DesktopLayer` (`_wanted`, `_create` and `_layout`) while running, so no third-party file is changed. A new Liquid Glass version must be checked against them.
+- **Rejected:** [Gridgets](https://github.com/rebatnaath/gridgets), a second widget system with another look. Liquid Glass's Up next and Now playing cards are not in the menu, because the user chose the other four.
+- **Limits:** one of each widget, and only the clock can be resized. Weather sends the chosen place to Open-Meteo, or to MET Norway when GNOME Weather is installed.
 
 ## Dynamic Island candidates
 

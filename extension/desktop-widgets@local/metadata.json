@@ -1,0 +1,8 @@
+{
+  "uuid": "desktop-widgets@local",
+  "name": "Desktop Widgets",
+  "description": "A Widgets tile in the Control Center, and Obsidian and GitHub cards on Liquid Glass's desktop layer.",
+  "shell-version": ["50"],
+  "settings-schema": "org.gnome.shell.extensions.desktop-widgets",
+  "version": 1
+}

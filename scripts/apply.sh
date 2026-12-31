@@ -130,4 +130,13 @@ island=dynamic-island@local
 mkdir -p "$HOME/.local/share/gnome-shell/extensions/$island"
 cp "$(dirname "$0")/../extension/$island/"* "$HOME/.local/share/gnome-shell/extensions/$island/"
 list_add enabled-extensions "$island"
+
+# Desktop widgets: our tile and cards, drawn by Liquid Glass, so only with it.
+if [ -d "$HOME/.local/share/gnome-shell/extensions/liquid-glass@thinkingcoding1231.gmail.com" ]; then
+  widgets=desktop-widgets@local
+  mkdir -p "$HOME/.local/share/gnome-shell/extensions/$widgets"
+  cp -r "$(dirname "$0")/../extension/$widgets/"* "$HOME/.local/share/gnome-shell/extensions/$widgets/"
+  glib-compile-schemas "$HOME/.local/share/gnome-shell/extensions/$widgets/schemas"
+  list_add enabled-extensions "$widgets"
+fi
 echo "Applied. Log out and back in to load anything new."

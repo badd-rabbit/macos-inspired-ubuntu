@@ -17,6 +17,7 @@ Decided with the user on 2026-12-31.
 | Dock details | App name appears above the icon on hover, as on macOS. Clear glass with a visibly bending rim |
 | Control Center shapes | Small square buttons are circles; the other tiles are extra rounded but still squircles |
 | Dynamic Island | Centre of the top bar, holding the time and date, and behaving like the one on iPhone. Added 2026-12-31; it replaces the earlier choice of a clock at the far right |
+| Desktop widgets | Clock, Weather, Obsidian and GitHub, in the same glass and in a 2x2 grid, chosen and set up from a Widgets button in the Control Center. Added 2026-12-31 |
 | Dock | All 22 pinned apps, auto-hide, magnification, genie minimize |
 | App search | Spotlight-style, on Super+Space |
 | Appearance | Light by day, dark by night, wallpaper included |

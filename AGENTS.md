@@ -36,7 +36,7 @@ Start here. This file links to every document in the project.
 - `docs/`: the documents above
 - `install.sh`, `uninstall.sh`: the whole setup in one command, and the way back
 - `scripts/`: `lib.sh`, `backup.sh`, `apply.sh`, `snap-icons.sh`, `glass.sh`, `appearance.sh`, `login-screen.sh`, `restore.sh`, `check-docs.py`
-- `extension/`: our Dynamic Island
+- `extension/`: our Dynamic Island and desktop widgets
 - `patches/`: our changes to installed copies of third-party code
 - `backup/`: saved settings, one folder per run. Private, never commit it.
 - `vendor/`: the four downloaded projects, fetched by `install.sh`, not in git

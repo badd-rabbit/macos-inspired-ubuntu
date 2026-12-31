@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.desktop-widgets" path="/org/gnome/shell/extensions/desktop-widgets/">
+    <key name="show" type="b">
+      <default>true</default>
+      <summary>Show the chosen widgets, the clock and weather included</summary>
+    </key>
+    <key name="obsidian" type="b">
+      <default>false</default>
+      <summary>Recent Obsidian notes</summary>
+    </key>
+    <key name="github" type="b">
+      <default>false</default>
+      <summary>GitHub activity</summary>
+    </key>
+    <key name="vault" type="s">
+      <default>''</default>
+      <summary>Id of the Obsidian vault to show; empty for the one opened last</summary>
+    </key>
+  </schema>
+</schemalist>

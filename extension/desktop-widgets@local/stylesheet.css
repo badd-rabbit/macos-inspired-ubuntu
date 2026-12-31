@@ -1,0 +1,20 @@
+/* The glass, text sizes and text colour come from Liquid Glass's own desktop cards. */
+/* Every card is 206 px tall, padding included, so that the grid is even. */
+.liquid-glass-desktop-card {
+    min-height: 174px;
+}
+
+.liquid-glass-desktop-card .dw-row {
+    padding: 3px 0;
+    border-radius: 6px;
+}
+
+.liquid-glass-desktop-card .dw-row:hover,
+.liquid-glass-desktop-card .dw-row:focus {
+    background-color: rgba(128, 128, 128, 0.25);
+}
+
+/* 18 weeks across the card's 264 px, seven days down. */
+.liquid-glass-desktop-card .dw-graph {
+    height: 101px;
+}

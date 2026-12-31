@@ -16,6 +16,7 @@ Last updated: 2026-12-31
 | 8. Dynamic Island | Done, confirmed by the user. A small fix, keeping it in front of the calendar's glass, loaded at the 14:15 login |
 | 9. Day/night | Done, confirmed by the user. It also catches up after sleep |
 | 10. Login screen | Done, confirmed by the user. Installed on 2026-12-31 |
+| Desktop widgets | Built and tested in an isolated session, installed on 2026-12-31. Loads at the next login; the user has not confirmed it yet |
 
 Light or dark mode follows the time of day. The original settings are in `backup/20261231-004841`. Do not delete that folder; [rollback](rollback.md) depends on it.
 
@@ -25,6 +26,7 @@ Light or dark mode follows the time of day. The original settings are in `backup
 
 ## Known issues
 
+- After switching between light and dark, the text on the desktop widgets can take about 2.5 seconds to get its final colour, because the wallpaper fades first.
 - `install.sh` was tested on empty accounts on the original machine only, so other hardware, scaled screens and the package download step are untested.
 - The 45 px island loads at the first login after 2026-12-31 18:27; the 49 px top bar shows at once. The user has not confirmed either yet.
 - After a slow login, GNOME can hide screen recording until the next login. It happened on 2026-12-31 at 02:05: the desktop portal service was slow, so GNOME's one check timed out after 25 seconds. Why the portal was slow is unknown. The island now repairs this by itself.

@@ -6,6 +6,8 @@ set -euo pipefail
 id=liquid-glass@thinkingcoding1231.gmail.com
 dir="$HOME/.local/share/gnome-shell/extensions/$id/schemas"
 usage() { sed -n '2,3s/^# //p' "$0" >&2; exit 2; }
+# For what people choose themselves in the Control Center, so that installing again does not undo it.
+first_key() { [ -n "$(dconf read "/org/gnome/shell/extensions/liquid-glass/$1")" ] || set_key "$1" "$2"; }
 set_key() { gsettings --schemadir "$dir" set "org.gnome.shell.extensions.$id" "$1" "$2"; }
 active() { LC_ALL=C gnome-extensions info "$1" 2>/dev/null | grep -q 'State: ACTIVE'; }
 corners() { # smoothing, skip modern apps, apps to leave alone
@@ -33,7 +35,6 @@ apps="['org.gnome.Nautilus', 'org.gnome.Settings', 'org.gnome.Ptyxis']"
 
 configure() {
   while read -r key value; do set_key "$key" "$value"; done <<'KEYS'
-enable-glass-clock false
 enable-launcher true
 launcher-shortcut ['<Super>space']
 launcher-blur-radius 6
@@ -60,6 +61,15 @@ dock-corner-radius 20
 application-corner-radius 22
 application-glass-all-windows false
 application-blur-radius 8
+desktop-widget-blur-radius 6
+KEYS
+  # Desktop widgets: off, and at the top left because the desktop icons are at the top right. The clock fits one place of the 2x2 grid.
+  while read -r key value; do first_key "$key" "$value"; done <<'KEYS'
+enable-glass-clock false
+desktop-widgets-position top-left
+glass-clock-position top-left
+glass-clock-size 125
+glass-clock-height 1.6
 KEYS
   set_key application-window-whitelist "$apps"
   # That extension stops Liquid Glass from drawing on the windows it covers, so the glass apps are left out.

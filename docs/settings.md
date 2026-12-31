@@ -148,3 +148,15 @@ The glass covers the Control Center buttons but not the menus that open from the
 | Top bar (`tall top bar` in the MacTahoe shell theme, by `scripts/apply.sh`) | 40 px | 49 px |
 
 The bar is 4 px taller than the island, so the island never covers a window. Change both together. The volume popup is also at least 45 px, so it does not shrink the island.
+
+## Desktop widgets (2026-12-31, asked by the user)
+
+| Setting | Old | New | Reason |
+|---|---|---|---|
+| `enabled-extensions` | | adds `desktop-widgets@local` | Loads at the next login |
+| Liquid Glass `desktop-widgets-position`, `glass-clock-position` | `top-right`, `center` | `top-left` | The desktop icons are at the top right |
+| `glass-clock-size`, `glass-clock-height` | 400, 2.0 | 125, 1.6 | Fits one place of the 2x2 grid; the default is over 800 px |
+| `desktop-widget-blur-radius` | 8 | 6 | Same as the other glass |
+| `desktop-widget-tint-color`, `-tint-strength`, `-adaptive-text-preference` | white, 0.12, `auto` | set by `appearance.sh` | Same tint as the other glass, dark text by day and white at night |
+
+`glass.sh` sets the first four Liquid Glass values and `enable-glass-clock` only when they were never set, so installing again keeps what someone chose. The extension's own settings are `show`, `obsidian`, `github` and `vault`, under `/org/gnome/shell/extensions/desktop-widgets/`. All widgets start switched off.
