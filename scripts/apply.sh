@@ -21,6 +21,8 @@ dconf write /org/gnome/shell/extensions/ding/start-corner "'top-right'"
 # Ubuntu's own style forces a black top bar with !important, which beats the theme's transparent one.
 for css in "$HOME"/.themes/MacTahoe-{Dark,Light}/gnome-shell/gnome-shell.css; do
   grep -q 'clear top bar' "$css" || printf '\n/* clear top bar */\n#panel { background-color: transparent !important; box-shadow: none !important; }\n' >> "$css"
+  # The Dynamic Island is 45 px, and must not hang over the windows. Keep in step with REST_HEIGHT in its extension.js.
+  grep -q 'tall top bar' "$css" || printf '\n/* tall top bar */\n#panel { height: 49px !important; }\n' >> "$css"
   # Switched-on Control Center tiles: accent colour with white text, as on macOS. The theme's white tiles are unreadable on glass.
   grep -q 'accent tiles' "$css" || cat >> "$css" <<'CSS'
 

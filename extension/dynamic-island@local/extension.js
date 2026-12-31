@@ -17,7 +17,7 @@ import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 import * as Volume from 'resource:///org/gnome/shell/ui/status/volume.js';
 import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-const REST_HEIGHT = 36;
+const REST_HEIGHT = 45;
 const CARD_WIDTH = 380;
 const CARD_RADIUS = 34;
 const STIFFNESS = 210;
@@ -598,7 +598,7 @@ class Island {
         view.update?.();
         view.actor.set_size(-1, -1);
         const w = view.width ?? Math.ceil(view.actor.get_preferred_width(-1)[1] / 2) * 2;
-        const h = height ?? Math.ceil(view.actor.get_preferred_height(w)[1]);
+        const h = height ?? Math.max(REST_HEIGHT, Math.ceil(view.actor.get_preferred_height(w)[1]));
         view.w = w;
         view.actor.set_size(w, h);
         this._animateTo(w, h);

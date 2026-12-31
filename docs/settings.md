@@ -142,4 +142,9 @@ The glass covers the Control Center buttons but not the menus that open from the
 
 ## Thicker Dynamic Island (2026-12-31, asked by the user)
 
-The resting height went from 30 to 36 px (`REST_HEIGHT` in `extension/dynamic-island@local/extension.js`), with wider side padding to match. The top bar is 40 px, so 36 leaves 2 px above and below. Going thicker needs a taller top bar as well.
+| What | Old | New |
+|---|---|---|
+| Island at rest (`REST_HEIGHT` in `extension/dynamic-island@local/extension.js`) | 30 px, briefly 36 | 45 px, with wider side padding |
+| Top bar (`tall top bar` in the MacTahoe shell theme, by `scripts/apply.sh`) | 40 px | 49 px |
+
+The bar is 4 px taller than the island, so the island never covers a window. Change both together. The volume popup is also at least 45 px, so it does not shrink the island.

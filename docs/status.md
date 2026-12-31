@@ -26,7 +26,7 @@ Light or dark mode follows the time of day. The original settings are in `backup
 ## Known issues
 
 - `install.sh` was tested on empty accounts on the original machine only, so other hardware, scaled screens and the package download step are untested.
-- The thicker island (36 px) loads at the first login after 2026-12-31 17:55. The user has not confirmed it yet.
+- The 45 px island loads at the first login after 2026-12-31 18:27; the 49 px top bar shows at once. The user has not confirmed either yet.
 - After a slow login, GNOME can hide screen recording until the next login. It happened on 2026-12-31 at 02:05: the desktop portal service was slow, so GNOME's one check timed out after 25 seconds. Why the portal was slow is unknown. The island now repairs this by itself.
 - Files, Settings and Terminal have circular corners, not squircles, because glass and the squircle extension cannot share a window. See [settings](settings.md).
 - The theme installer added a "theme switcher" app to the app grid. It is not used here.
