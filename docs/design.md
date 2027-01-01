@@ -60,6 +60,7 @@ A small GNOME extension of our own, because each candidate below had a drawback.
 Liquid Glass already has a glass clock, a weather card, and a layer that stacks, moves and snaps them. Our extension adds the rest:
 
 - **The Widgets tile** in the Control Center. Clicking it shows or hides everything; the first click turns on all four. Its menu has a switch for each widget, the corner, the Obsidian vault, and a way into Liquid Glass's own settings for the city and the clock's look.
+- **Weather:** Liquid Glass's card. While no city is set, ours says so and a click opens the settings.
 - **Obsidian:** the five notes edited last. Click one to open it, or + for a new note. It lists the vaults from Obsidian's own `obsidian.json` and reads only file names and dates, never the notes, once a minute.
 - **GitHub:** 18 weeks of the contribution graph, open pull requests, and reviews waiting. It asks through the `gh` program every 15 minutes, so the sign-in stays with `gh` and this project never sees it.
 - **2x2 grid:** Liquid Glass stacks widgets in one column. Ours puts those sharing a corner in two columns of 300x206 cards. A widget moved by hand leaves the grid.

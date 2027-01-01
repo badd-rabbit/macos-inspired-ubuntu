@@ -6,7 +6,7 @@ import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-import {CARD_WIDTH, GlassCard} from '../liquid-glass@thinkingcoding1231.gmail.com/dist/desktop/widgets.js';
+import {CARD_WIDTH, GlassCard, WeatherWidget} from '../liquid-glass@thinkingcoding1231.gmail.com/dist/desktop/widgets.js';
 
 const NOTES = 5;
 const NOTES_REFRESH = 60;
@@ -134,6 +134,33 @@ class LiveCard extends GlassCard {
             GLib.Source.remove(this._timer);
         this._timer = 0;
         super.destroy();
+    }
+}
+
+/** Liquid Glass's weather card, which without a city only points at settings that people do not know. Here a click opens them. */
+export class WeatherCard extends WeatherWidget {
+    _needsCity() {
+        return !this.env.settings.get_value('weather-place').deepUnpack()[0] && !this._shellClient();
+    }
+
+    _show(report, loading) {
+        const needsCity = this._needsCity();
+        super._show(needsCity ? 'Click here, open the Desktop page and search for your city' : report, loading);
+        if (needsCity)
+            this._icon.icon_name = 'weather-few-clouds-symbolic';
+    }
+
+    // The forecast can take up to 20 seconds, and Liquid Glass leaves the old text up until then.
+    _startOpenMeteo(place) {
+        this._loading();
+        super._startOpenMeteo(place);
+    }
+
+    activate() {
+        if (this._needsCity())
+            Main.extensionManager.openExtensionPrefs('liquid-glass@thinkingcoding1231.gmail.com', '', {});
+        else
+            super.activate();
     }
 }
 

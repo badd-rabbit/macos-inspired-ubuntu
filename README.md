@@ -31,7 +31,7 @@ The widgets sit on your wallpaper, behind your windows, and they're made of the 
 
 Click the arrow on the Widgets button to choose which ones you want and which corner they go in. If you'd rather place one yourself, right-click it and pick **Move**.
 
-**Weather** needs to know your city. In that same menu, click **City, clock style and glass…** and look on the **Desktop** page. The city you pick is sent to a weather service to get the forecast.
+**Weather** needs to know your city. Click its card, open the **Desktop** page and search for your city. (To change it later, use **City, clock style and glass…** in the Widgets menu.) The city you pick is sent to a weather service to get the forecast.
 
 **Obsidian** lists the five notes you edited last. Click one to open it, or press + to start a new one. If you have several vaults, you can choose one in the menu. It looks at file names and dates and never opens the notes themselves.
 

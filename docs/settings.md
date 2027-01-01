@@ -156,7 +156,8 @@ The bar is 4 px taller than the island, so the island never covers a window. Cha
 | `enabled-extensions` | | adds `desktop-widgets@local` | Loads at the next login |
 | Liquid Glass `desktop-widgets-position`, `glass-clock-position` | `top-right`, `center` | `top-left` | The desktop icons are at the top right |
 | `glass-clock-size`, `glass-clock-height` | 400, 2.0 | 125, 1.6 | Fits one place of the 2x2 grid; the default is over 800 px |
+| `glass-clock-font`, `glass-clock-stretch` | `Barlow Condensed Light`, 1.3 | `Barlow Condensed Bold`, 1.15 | The user asked for thick digits. The narrower width keeps the widest times, such as 20:00, inside the clock's place, so the cards do not shift |
 | `desktop-widget-blur-radius` | 8 | 6 | Same as the other glass |
 | `desktop-widget-tint-color`, `-tint-strength`, `-adaptive-text-preference` | white, 0.12, `auto` | set by `appearance.sh` | Same tint as the other glass, dark text by day and white at night |
 
-`glass.sh` sets the first four Liquid Glass values and `enable-glass-clock` only when they were never set, so installing again keeps what someone chose. The extension's own settings are `show`, `obsidian`, `github` and `vault`, under `/org/gnome/shell/extensions/desktop-widgets/`. All widgets start switched off.
+`glass.sh` sets the clock and position values, and `enable-glass-clock`, only when they were never set, so installing again keeps what someone chose. The extension's own settings are `show`, `obsidian`, `github` and `vault`, under `/org/gnome/shell/extensions/desktop-widgets/`. All widgets start switched off.

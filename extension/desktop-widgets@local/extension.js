@@ -11,7 +11,7 @@ import {QuickMenuToggle, SystemIndicator} from 'resource:///org/gnome/shell/ui/q
 import {DesktopLayer} from '../liquid-glass@thinkingcoding1231.gmail.com/dist/desktop/desktopLayer.js';
 import {EDGE_MARGIN, ITEM_GAP, parsePositions} from '../liquid-glass@thinkingcoding1231.gmail.com/dist/desktop/placement.js';
 import {CARD_WIDTH} from '../liquid-glass@thinkingcoding1231.gmail.com/dist/desktop/widgets.js';
-import {GitHubCard, listVaults, ObsidianCard} from './cards.js';
+import {GitHubCard, listVaults, ObsidianCard, WeatherCard} from './cards.js';
 
 const GLASS = 'liquid-glass@thinkingcoding1231.gmail.com';
 const WIDGETS = [['clock', 'Clock'], ['weather', 'Weather'], ['obsidian', 'Obsidian'], ['github', 'GitHub']];
@@ -178,6 +178,8 @@ export default class DesktopWidgetsExtension extends Extension {
             return [...original.call(this), ...['obsidian', 'github'].filter(id => settings.get_boolean(id))];
         });
         this._injections.overrideMethod(DesktopLayer.prototype, '_create', original => function (id) {
+            if (id === 'weather')
+                return new WeatherCard(this._env);
             if (id === 'obsidian')
                 return new ObsidianCard(this._env, settings);
             if (id === 'github')
@@ -205,6 +207,10 @@ export default class DesktopWidgetsExtension extends Extension {
             });
         }, this);
         this._syncTile();
+        // Liquid Glass starts first and has made its own weather card by now; ours takes its place.
+        const items = this._glass()?._desktopLayer?._items;
+        items?.get('weather')?.destroy();
+        items?.delete('weather');
         this._syncDesktop();
     }
 

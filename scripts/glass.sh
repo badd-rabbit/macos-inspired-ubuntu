@@ -70,6 +70,8 @@ desktop-widgets-position top-left
 glass-clock-position top-left
 glass-clock-size 125
 glass-clock-height 1.6
+glass-clock-stretch 1.15
+glass-clock-font Barlow Condensed Bold
 KEYS
   set_key application-window-whitelist "$apps"
   # That extension stops Liquid Glass from drawing on the windows it covers, so the glass apps are left out.

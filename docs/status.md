@@ -16,7 +16,7 @@ Last updated: 2026-12-31
 | 8. Dynamic Island | Done, confirmed by the user. A small fix, keeping it in front of the calendar's glass, loaded at the 14:15 login |
 | 9. Day/night | Done, confirmed by the user. It also catches up after sleep |
 | 10. Login screen | Done, confirmed by the user. Installed on 2026-12-31 |
-| Desktop widgets | Built and tested in an isolated session, installed on 2026-12-31. Loads at the next login; the user has not confirmed it yet |
+| Desktop widgets | Built and tested in an isolated session, installed on 2026-12-31. The user has them running. A clearer Weather card for when no city is set loads at the next login after 21:27. The clock has thick digits since 2026-12-31, at the user's request; the user has not confirmed them yet |
 
 Light or dark mode follows the time of day. The original settings are in `backup/20261231-004841`. Do not delete that folder; [rollback](rollback.md) depends on it.
 
